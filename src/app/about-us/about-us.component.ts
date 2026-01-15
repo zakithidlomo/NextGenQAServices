@@ -12,6 +12,7 @@ interface JourneyStep {
   text: string;
 }
 
+
 interface Stat {
   label: string;
   value: string;
