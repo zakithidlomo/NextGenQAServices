@@ -1,0 +1,110 @@
+<!-- HERO: dark, premium band -->
+<section class="about-hero">
+    <div class="container about-hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">About MentorMindAI</p>
+        <h1>Clarity for South African learners choosing what to study next.</h1>
+        <p class="hero-text">
+          MentorMindAI combines your marks, interests and preferences for people-facing vs technical work to
+          suggest programmes you can realistically consider after school.
+        </p>
+  
+        <div class="hero-stats">
+          <div class="hero-stat" *ngFor="let s of stats">
+            <div class="hero-stat-value">{{ s.value }}</div>
+            <div class="hero-stat-label">{{ s.label }}</div>
+          </div>
+        </div>
+  
+        <button *ngIf="auth.isLoggedIn && auth.role==='Student'" class="btn-primary hero-cta" routerLink="/assessment">
+          Start assessment
+        </button>
+      </div>
+  
+      <aside class="hero-panel">
+        <h2>Built for SA learners and families</h2>
+        <p class="muted">
+          We focus on the questions Grade 10–12 learners and parents are already asking:
+        </p>
+        <ul>
+          <li>Which fields actually match my marks and strengths?</li>
+          <li>Am I more suited to people-facing or technical roles?</li>
+          <li>Which programmes could I realistically get into?</li>
+          <li>How do we plan the next 1–3 years with confidence?</li>
+        </ul>
+        <p class="muted small accent">
+          MentorMindAI does not replace professional counselling — it gives you a structured, data-informed
+          starting point.
+        </p>
+      </aside>
+    </div>
+  </section>
+  
+  <!-- PILLARS / VALUES -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">What makes MentorMindAI different?</h2>
+      <p class="muted intro">
+        Instead of generic personality quizzes, we use your real subject marks together with a focused
+        assessment to suggest realistic study paths you can explore.
+      </p>
+  
+      <div class="pillars-grid">
+        <article class="pillar" *ngFor="let p of pillars">
+          <h3>{{ p.title }}</h3>
+          <p class="muted">{{ p.text }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  
+  <!-- SPLIT: LEARNERS / PARENTS -->
+  <section class="section soft-band">
+    <div class="container split">
+      <div class="split-block">
+        <h2>For learners</h2>
+        <p class="muted">
+          A calm, structured place to explore what you could study — without the pressure of having everything
+          figured out right now.
+        </p>
+        <ul class="list">
+          <li>See how your marks align with different fields.</li>
+          <li>Understand whether you lean more people-facing or technical.</li>
+          <li>Get a shortlist of programmes to research further.</li>
+        </ul>
+      </div>
+  
+      <div class="split-block">
+        <h2>For parents & guardians</h2>
+        <p class="muted">
+          A shared dashboard that helps shift conversations from “I don’t know” to “here are some options we can
+          talk about together”.
+        </p>
+        <ul class="list">
+          <li>Link to your child’s profile and see their results.</li>
+          <li>Use objective data to support, not overwhelm.</li>
+          <li>Plan applications, subject choices and next steps together.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  
+  <!-- JOURNEY / HOW IT FITS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Where MentorMindAI fits into the journey</h2>
+      <p class="muted intro">
+        Think of MentorMindAI as a map at the entrance of a mall. It won’t walk the route for you, but it shows
+        you where you are and which directions make the most sense.
+      </p>
+  
+      <div class="journey-row">
+        <div class="journey-step" *ngFor="let step of journey">
+          <div class="step-label">{{ step.label }}</div>
+          <h3>{{ step.title }}</h3>
+          <p class="muted small">{{ step.text }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  

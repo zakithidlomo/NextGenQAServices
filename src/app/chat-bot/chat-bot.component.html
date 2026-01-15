@@ -1,0 +1,53 @@
+<!-- Floating launcher (yellow bubble) -->
+<button
+  class="chat-launcher"
+  *ngIf="!isOpen"
+  (click)="toggle()"
+  aria-label="Open MentorMindAI chat"
+>
+  <span class="launcher-icon">💬</span>
+</button>
+
+<!-- Chat panel -->
+<div class="chat-wrapper" *ngIf="isOpen">
+  <div class="chat-panel">
+    <header class="chat-header">
+      <div class="chat-header-main">
+        <div class="chat-avatar">MM</div>
+        <div>
+          <div class="chat-title">MentorMindAI Coach</div>
+          <div class="chat-status">Career & course guidance</div>
+        </div>
+      </div>
+      <button class="chat-close" (click)="close()" aria-label="Close chat">✕</button>
+    </header>
+
+    <section class="chat-body">
+      <div
+        *ngFor="let m of messages"
+        [ngClass]="{ 'msg-row': true, 'from-user': m.from === 'user', 'from-bot': m.from === 'bot' }"
+      >
+        <div class="msg-bubble">
+          <p>{{ m.text }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="sending" class="msg-row from-bot">
+        <div class="msg-bubble typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <form class="chat-input-row" (ngSubmit)="send()">
+      <input
+        type="text"
+        [(ngModel)]="input"
+        name="message"
+        autocomplete="off"
+        placeholder="Tell me your subjects, marks and interests..."
+      />
+      <button type="submit" [disabled]="sending || !input.trim()">Send</button>
+    </form>
+  </div>
+</div>

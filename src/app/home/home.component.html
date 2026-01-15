@@ -1,0 +1,85 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <h1>Discover study options that match you.</h1>
+      <p>MentorMindAI uses your marks and a short assessment to surface programmes you can realistically consider.</p>
+
+      <div class="hero-actions">
+        <!-- Show Start Assessment ONLY if user is logged in -->
+        <button 
+          *ngIf="auth.isLoggedIn" 
+          class="btn-primary" 
+          routerLink="/assessment">
+          Start assessment
+        </button>
+
+        <!-- Show Register ONLY if user NOT logged in -->
+        <button 
+          *ngIf="!auth.isLoggedIn" 
+          class="btn-outline" 
+          routerLink="/register">
+          Create account
+        </button>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <p>Popular field: <strong>Technology & IT</strong></p>
+      <p>Average maths: <strong>62%</strong></p>
+      <p>Learners exploring today: <strong>312</strong></p>
+    </aside>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="container section benefit-grid">
+  <article class="benefit">
+    <div class="benefit-art a"></div>
+    <div>
+      <h2 class="benefit-title">{{ benefitA.title }}</h2>
+      <p class="muted">{{ benefitA.text }}</p>
+    </div>
+  </article>
+
+  <article class="benefit">
+    <div class="benefit-art b"></div>
+    <div>
+      <h2 class="benefit-title">{{ benefitB.title }}</h2>
+      <p class="muted">{{ benefitB.text }}</p>
+    </div>
+  </article>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="container how-card">
+    <h2 class="how-title">How it works</h2>
+    <div class="how-steps">
+      <div class="how-step" *ngFor="let s of steps; let i = index">
+        <div class="how-num">{{ i + 1 }}</div>
+        <h3>{{ s.title }}</h3>
+        <p class="muted">{{ s.text }}</p>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <div class="how-cta">
+      <button 
+        *ngIf="auth.isLoggedIn" 
+        class="btn-primary" 
+        routerLink="/assessment">
+        Start Career Test
+      </button>
+
+      <button 
+        *ngIf="!auth.isLoggedIn" 
+        class="btn-primary" 
+        routerLink="/register">
+        Create account to begin
+      </button>
+    </div>
+  </div>
+</section>
+
+   <!-- Floating MentorMindAI bot -->
+   <app-chat-bot></app-chat-bot>

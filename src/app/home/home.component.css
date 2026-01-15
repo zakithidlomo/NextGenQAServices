@@ -1,0 +1,101 @@
+:root{
+  --primary:#2563eb;        /* blue */
+  --primary-600:#1d4ed8;
+  --ink:#0b1324;
+  --muted:#6b7280;
+  --ring:#e5e7eb;
+  --soft:#f6f8fb;
+  --deep:#0f172a;           /* hero bg */
+}
+
+/* Base */
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.section{padding:56px 0}
+h1,h2,h3{color:#0c1222;margin:0 0 .4rem}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.center{text-align:center}
+
+/* Buttons */
+.btn-primary{background:var(--primary);color:#fff;border:1px solid var(--primary);border-radius:14px;padding:.85rem 1.1rem;font-weight:700;cursor:pointer}
+.btn-primary:hover{background:var(--primary-600);border-color:var(--primary-600)}
+.btn-outline{background:transparent;color:#c7d2fe;border:1.5px solid #3b82f6;border-radius:14px;padding:.82rem 1.1rem;font-weight:700;cursor:pointer}
+.btn-light{display:inline-block;background:#eef2ff;border:1px solid #e5e7eb;border-radius:12px;padding:.55rem .8rem;font-weight:600;color:#1f2a44}
+
+/* HERO (kept look) */
+.hero{
+  background: radial-gradient(1200px 400px at 30% -10%, #172036 0%, #0f172a 60%, #0b1322 100%);
+  color:#e6e9f5;
+  padding:64px 0 72px;
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:28px;
+  align-items:center;
+}
+.hero h1{font-size:2.6rem;line-height:1.2;color:#e6e9f5}
+.hero p{color:#c5cbde}
+.hero-actions{margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* Stat card on the right */
+.hero-card{
+  background:#0b1322f2;
+  border:1px solid #121a2e;
+  border-radius:22px;
+  padding:1.2rem 1.4rem;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.hero-card p{margin:.35rem 0}
+.hero-card strong{color:#ffffff}
+
+/* BENEFIT tiles */
+.benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:6px}
+.benefit{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.benefit-title{font-size:1.45rem}
+.benefit-art{height:140px;border-radius:28px;border:1px solid var(--ring);background:#ffffff;position:relative}
+.benefit-art.a{background:linear-gradient(180deg,#e6eefb,#cfe0ff)}
+.benefit-art.b{background:linear-gradient(180deg,#fde7e7,#ffdede)}
+.benefit-art::after{content:"";position:absolute;left:16px;right:16px;bottom:-6px;height:2px;background:#e5e7eb;border-radius:2px}
+
+/* HOW IT WORKS card (soft, neutral, still brand-blue CTA) */
+.how-card{background:#f3f6fb;border:1px solid var(--ring);border-radius:18px;padding:28px 24px}
+.how-title{font-size:2rem;margin-bottom:.6rem}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:.4rem}
+.how-step h3{margin:.35rem 0}
+.how-num{
+  width:42px;height:42px;border-radius:999px;background:#e3ebff;color:#1f2937;
+  display:grid;place-items:center;font-weight:800;font-size:1.05rem;margin-bottom:.25rem
+}
+.how-cta{margin-top:18px}
+
+/* WHAT YOU WILL RECEIVE */
+.perk-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:14px}
+.perk{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px}
+.perk-icon{
+  width:54px;height:54px;border-radius:999px;display:grid;place-items:center;
+  background:#1d4ed8;color:#fff;font-size:1.2rem;margin-bottom:.4rem
+}
+
+/* Programme cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+.card{border:1px solid var(--ring);border-radius:14px;background:#fff;padding:16px}
+.card-actions{margin-top:.7rem}
+.span-3{grid-column:1/-1}
+
+/* Responsive tweaks */
+@media (max-width: 1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .benefit{grid-template-columns:1fr}
+}
+@media (max-width: 900px){
+  .benefit-grid{grid-template-columns:1fr}
+  .how-steps{grid-template-columns:1fr 1fr}
+  .perk-row{grid-template-columns:1fr 1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .how-steps{grid-template-columns:1fr}
+  .perk-row{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+}

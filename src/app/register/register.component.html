@@ -1,0 +1,72 @@
+<section class="auth-hero">
+  <div class="container">
+    <div class="auth-card">
+      <h1>Create account</h1>
+      <p class="muted">Set up a student or parent profile.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+        <!-- Name fields -->
+        <div class="row">
+          <label class="field">
+            <span>First name</span>
+            <input type="text" formControlName="firstName"
+                   [class.invalid]="isInvalid('firstName')">
+            <small class="error" *ngIf="showError('firstName')">First name is required.</small>
+          </label>
+
+          <label class="field">
+            <span>Last name</span>
+            <input type="text" formControlName="lastName"
+                   [class.invalid]="isInvalid('lastName')">
+            <small class="error" *ngIf="showError('lastName')">Last name is required.</small>
+          </label>
+        </div>
+
+        <!-- Email -->
+        <label class="field">
+          <span>Email</span>
+          <input type="email" formControlName="email"
+                 [class.invalid]="isInvalid('email')">
+          <small class="error" *ngIf="showError('email')">
+            Please enter a valid email address.
+          </small>
+        </label>
+
+        <!-- Password -->
+        <label class="field">
+          <span>Password</span>
+          <input type="password" formControlName="password"
+                 [class.invalid]="isInvalid('password')">
+          <small class="error" *ngIf="showError('password')">
+            Password must be at least 6 characters long.
+          </small>
+        </label>
+
+        <!-- Confirm password -->
+        <label class="field">
+          <span>Confirm Password</span>
+          <input type="password" formControlName="confirmPassword"
+                 [class.invalid]="isInvalid('confirmPassword')">
+          <small class="error" *ngIf="passwordMismatch">
+            Passwords do not match.
+          </small>
+        </label>
+
+        <!-- Role -->
+        <label class="field">
+          <span>Role</span>
+          <select formControlName="role">
+            <option value="Student">Student</option>
+            <option value="Parent">Parent</option>
+          </select>
+        </label>
+
+        <button class="btn-cta" type="submit" [disabled]="loading">
+          {{ loading ? 'Creating...' : 'Create account' }}
+        </button>
+
+        <p *ngIf="error" class="error center">{{ error }}</p>
+      </form>
+    </div>
+  </div>
+</section>

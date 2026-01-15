@@ -1,0 +1,41 @@
+<header class="nav">
+  <div class="container nav-inner">
+    <a routerLink="/" class="logo">MentorMindAI</a>
+
+    <nav class="nav-links desktop">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a *ngIf="auth.isLoggedIn && auth.role==='Student'" routerLink="/assessment" routerLinkActive="active">Assessment</a>
+      <a *ngIf="auth.isLoggedIn && auth.role==='Student'" routerLink="/student" routerLinkActive="active">Student</a>
+      <a *ngIf="auth.isLoggedIn && auth.role==='Parent'" routerLink="/parent" routerLinkActive="active">Parent</a>
+      <a routerLink="/about-us">About Us</a>
+      <a routerLink="/contact-us">Contact Us</a>
+    </nav>
+
+    <div class="nav-auth desktop">
+      <ng-container *ngIf="!auth.isLoggedIn; else loggedIn">
+        <a routerLink="/login" class="nav-link">Login</a>
+        <button class="btn-primary" routerLink="/register">Sign up</button>
+      </ng-container>
+      <ng-template #loggedIn>
+        <span class="user-name">{{ (auth.user$ | async)?.fullName }}</span>
+        <button class="nav-link" (click)="logout()">Logout</button>
+      </ng-template>
+    </div>
+
+    <button class="burger mobile-only" (click)="toggleMobile()">☰</button>
+  </div>
+
+  <div class="mobile-menu" *ngIf="mobileOpen">
+    <a routerLink="/" (click)="toggleMobile()">Home</a>
+    <a routerLink="/assessment" (click)="toggleMobile()">Assessment</a>
+    <a routerLink="/student" (click)="toggleMobile()">Student</a>
+    <a routerLink="/parent" (click)="toggleMobile()">Parent</a>
+    <ng-container *ngIf="!auth.isLoggedIn; else mobileLogged">
+      <a routerLink="/login" (click)="toggleMobile()">Login</a>
+      <a routerLink="/register" (click)="toggleMobile()">Sign up</a>
+    </ng-container>
+    <ng-template #mobileLogged>
+      <button (click)="logout()">Logout</button>
+    </ng-template>
+  </div>
+</header>

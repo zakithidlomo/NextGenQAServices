@@ -1,0 +1,52 @@
+<footer class="footer">
+  <!-- Top grey line -->
+  <hr class="divider">
+
+  <div class="container footer-content">
+    <div class="brand">
+      <div class="logo">
+        <span class="mark">M</span>
+        <div class="word">
+          <strong>MentorMindAI</strong>
+          <span class="caption">Created by experts</span>
+        </div>
+      </div>
+      <p class="lede">
+        Career assessment by certified psychologists and researchers.
+      </p>
+    </div>
+
+    <div class="links">
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/about-us">About Us</a></li>
+      </ul>
+      <ul>
+        <li><a routerLink="/contact-us">Contact Us</a></li>
+        <li><a *ngIf="!auth.isLoggedIn" routerLink="/login">Sign in</a></li>
+        <li><a routerLink="/privacy-policy">Privacy Policy</a></li>
+      </ul>
+      <ul>
+       
+        <li><a *ngIf="auth.isLoggedIn" routerLink="/assessment">Free Personality Test</a></li>
+        <li><a *ngIf="auth.isLoggedIn" (click)="logout()">Log out</a></li>
+      </ul>
+    </div>
+
+    <div class="disclaimer">
+      <p class="muted">
+        {{ expanded ? longDisclaimer : shortDisclaimer }}
+        <button class="readmore" (click)="toggleDisclaimer()">
+          {{ expanded ? 'read less' : 'read more' }}
+        </button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Bottom grey line -->
+  <hr class="divider">
+
+  <div class="footer-bottom">
+    © {{ year }} MentorMindAI. All rights reserved.
+  </div>
+</footer>

@@ -1,0 +1,144 @@
+<!-- Header -->
+<section class="assess-hero">
+  <div class="container">
+    <h1>Quick assessment</h1>
+    <p class="muted">Complete the three sections to get tailored programme recommendations.</p>
+
+    <!-- Progress chips -->
+    <div class="steps">
+      <div class="step" [class.active]="step === 1">A. Marks</div>
+      <div class="sep"></div>
+      <div class="step" [class.active]="step === 2">B. Preferences</div>
+      <div class="sep"></div>
+      <div class="step" [class.active]="step === 3">C. Role fit</div>
+    </div>
+  </div>
+</section>
+
+<section class="container assess-body">
+  <div class="card">
+  <!-- Unified feedback message area -->
+  <div *ngIf="error || successMessage" class="feedback-wrapper">
+    <div *ngIf="error" class="error-banner" role="alert">
+      {{ error }}
+    </div>
+
+    <div *ngIf="successMessage" class="success-banner" role="alert">
+      {{ successMessage }}
+    </div>
+  </div>
+
+  
+
+    <!-- ================== A. Marks ================== -->
+    <ng-container *ngIf="step === 1">
+      <h2 class="block-title">A. Your subjects (7)</h2>
+      <p class="muted small">Select your 7 subjects and enter marks as percentages (0–100%).</p>
+
+      <div class="subjects compact">
+        <div class="subject-row" *ngFor="let s of subjects; let i = index">
+          <!-- Subject dropdown -->
+          <div class="col col-name">
+            <select [(ngModel)]="s.name" aria-label="Subject name">
+              <option value="" disabled>Select subject</option>
+              <option *ngFor="let o of SUBJECT_OPTIONS" [value]="o">{{ o }}</option>
+            </select>
+
+            <!-- Custom name when 'Other' -->
+            <input
+              *ngIf="s.name === 'Other'"
+              type="text"
+              [(ngModel)]="s.customName"
+              placeholder="Custom subject"
+              class="mini-input"
+              aria-label="Custom subject name"
+            />
+          </div>
+
+          <!-- Mark -->
+          <div class="col col-mark">
+            <input
+              type="number"
+              [(ngModel)]="s.mark"
+              min="0" max="100"
+              placeholder="%"
+              aria-label="Subject mark"
+            />
+          </div>
+
+          <!-- Inline row error -->
+          <div class="row-error" *ngIf="rowError(i)">{{ rowError(i) }}</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-pill small-btn" (click)="next()" [disabled]="!subjectsValid()">Next</button>
+      </div>
+    </ng-container>
+
+    <!-- ================== B. Preferences ================== -->
+    <ng-container *ngIf="step === 2">
+      <h2 class="block-title">B. Your profile</h2>
+
+      <div class="slider">
+        <label>Curiosity & complex problem-solving</label>
+        <p class="hint">How much do you enjoy breaking down difficult problems and learning new tools?</p>
+        <input type="range" min="1" max="10" [(ngModel)]="interest" />
+        <div class="value">{{ interest }}/10</div>
+      </div>
+
+      <div class="slider">
+        <label>Comfort with mathematics & formal logic</label>
+        <p class="hint">Think algebra, functions, data analysis, proofs, and structured reasoning.</p>
+        <input type="range" min="1" max="10" [(ngModel)]="mathsComfort" />
+        <div class="value">{{ mathsComfort }}/10</div>
+      </div>
+
+      <div class="slider">
+        <label>People-facing vs. systems-focused work</label>
+        <p class="hint">Lower = prefer solo/systems (e.g., coding). Higher = people-facing (e.g., teaching).</p>
+        <input type="range" min="1" max="10" [(ngModel)]="peopleFocus" />
+        <div class="value">{{ peopleFocus }}/10</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-light" (click)="back()">Back</button>
+        <button class="btn-pill" (click)="next()">Next</button>
+      </div>
+    </ng-container>
+
+    <!-- ================== C. Role fit ================== -->
+    <ng-container *ngIf="step === 3">
+      <h2 class="block-title">C. Role preferences</h2>
+
+      <div class="slider">
+        <label>Technical affinity</label>
+        <p class="hint">Lower = less technical (process/service). Higher = more technical (engineering, data, IT).</p>
+        <input type="range" min="1" max="10" [(ngModel)]="technicalAffinity" />
+        <div class="value">{{ technicalAffinity }}/10</div>
+      </div>
+
+      <div class="slider">
+        <label>Comfort leading conversations / presentations</label>
+        <p class="hint">Lower = behind-the-scenes. Higher = comfortable leading groups and stakeholders.</p>
+        <input type="range" min="1" max="10" [(ngModel)]="communicationComfort" />
+        <div class="value">{{ communicationComfort }}/10</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-light" (click)="back()">Back</button>
+        <!--<button class="btn-pill" (click)="submit()" [disabled]="submitting || !assessmentId">-->
+          <button class="btn-pill" (click)="submit()" [disabled]="submitting ">
+          {{ submitting ? 'Submitting…' : 'Submit assessment' }}
+        </button>
+      </div>
+
+      <!--<p *ngIf="submitted" class="muted small submitted-note">
+        Assessment submitted. Go to your student dashboard to view results.
+      </p>-->
+    </ng-container>
+  </div>
+</section>
+
+   <!-- Floating MentorMindAI bot -->
+   <app-chat-bot></app-chat-bot>

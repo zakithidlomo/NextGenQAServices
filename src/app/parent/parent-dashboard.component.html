@@ -1,0 +1,47 @@
+<!-- Light band header -->
+<section class="parent-hero">
+  <div class="container">
+    <h1>Parent dashboard</h1>
+    <p class="muted">Link to your child and see their profiles.</p>
+  </div>
+</section>
+
+<section class="container parent-body">
+  <!-- Card: Link a student -->
+  <div class="card">
+    <h2 class="card-title">Link a student</h2>
+
+    <div class="input-grid">
+      <input
+        [(ngModel)]="emailToLink"
+        type="email"
+        placeholder="Student email"
+        aria-label="Student email" />
+      <button class="btn-pill" (click)="link()" [disabled]="!emailToLink">
+        Link
+      </button>
+    </div>
+
+    <p *ngIf="message" class="muted small mt-6">{{ message }}</p>
+  </div>
+
+  <!-- Card: Linked students -->
+  <div class="card mt-card">
+    <h2 class="card-title">Linked students</h2>
+
+    <ul *ngIf="students.length; else emptyTpl" class="list">
+      <li *ngFor="let s of students" class="item">
+        <div class="avatar">{{ s.fullName[0] || 'S' }}</div>
+        <div class="meta">
+          <div class="name">{{ s.fullName }}</div>
+          <div class="email muted small">{{ s.email }}</div>
+        </div>
+        <a [routerLink]="['/student', s.id]" class="view">View</a> 
+      </li>
+    </ul>
+
+    <ng-template #emptyTpl>
+      <p class="muted small">No students linked yet.</p>
+    </ng-template>
+  </div>
+</section>

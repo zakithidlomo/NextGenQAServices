@@ -1,0 +1,92 @@
+/* Layout */
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.muted{color:#6b7280}
+.small{font-size:.92rem}
+.mt-6{margin-top:.6rem}
+
+/* Header band to match screenshot */
+.parent-hero{
+  background:#f6f8fb;
+  border-bottom:1px solid #edf0f5;
+  padding:36px 0 28px;
+}
+.parent-hero h1{
+  font-size:2.4rem;
+  line-height:1.15;
+  margin:0 0 .4rem;
+  color:#0b1324;
+}
+
+/* Body spacing */
+.parent-body{padding:20px 0 60px}
+
+/* Card */
+.card{
+  background:#fff;
+  border:1px solid #eef2f7;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 30px 80px rgba(2,12,46,.06);
+}
+.mt-card{margin-top:16px}
+.card-title{
+  font-size:1.4rem;
+  margin:0 0 12px;
+  color:#0b1324;
+}
+
+/* Input + pill button row (full width input, button on right) */
+.input-grid{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:12px;
+}
+.input-grid input{
+  height:46px;
+  border:1px solid #e5e7eb;
+  border-radius:999px;
+  padding:0 14px;
+  font-size:1rem;
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.input-grid input:focus{
+  border-color:#3b82f6;
+  box-shadow:0 0 0 3px rgba(59,130,246,.15);
+}
+.btn-pill{
+  height:46px;
+  border:none;
+  padding:0 22px;
+  border-radius:999px;
+  background:#1e40af;
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+}
+.btn-pill[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Linked list */
+.list{list-style:none;margin:0;padding:0}
+.item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;border-top:1px solid #f3f5f8;
+}
+.item:first-child{border-top:none}
+.avatar{
+  width:36px;height:36px;border-radius:10px;
+  display:grid;place-items:center;
+  background:#eef2ff;color:#1e3a8a;font-weight:800;border:1px solid #e5e7eb;
+}
+.meta{flex:1;min-width:0}
+.name{font-weight:700;color:#0b1324}
+.email{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{color:#2563eb;font-weight:700;text-decoration:none}
+.view:hover{text-decoration:underline}
+
+/* Responsive */
+@media (max-width:640px){
+  .parent-hero h1{font-size:2rem}
+  .input-grid{grid-template-columns:1fr}
+  .btn-pill{width:100%}
+}

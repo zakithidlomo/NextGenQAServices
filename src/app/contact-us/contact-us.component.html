@@ -1,0 +1,147 @@
+<section class="contact-page">
+    <div class="container">
+      <header class="contact-header">
+        <h1>Contact us</h1>
+        <p class="muted">
+          Have a question about MentorMindAI or need help with your account?
+          Fill in the form below and we&apos;ll get back to you.
+        </p>
+      </header>
+  
+      <div class="contact-card">
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <!-- First name -->
+          <div class="form-row">
+            <label for="firstName">First name<span class="required">*</span></label>
+            <div class="field-wrap">
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                [class.invalid]="isInvalid('firstName')"
+              />
+              <small class="error" *ngIf="isInvalid('firstName')">
+                First name is required.
+              </small>
+            </div>
+          </div>
+  
+          <!-- Last name -->
+          <div class="form-row">
+            <label for="lastName">Last name<span class="required">*</span></label>
+            <div class="field-wrap">
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                [class.invalid]="isInvalid('lastName')"
+              />
+              <small class="error" *ngIf="isInvalid('lastName')">
+                Last name is required.
+              </small>
+            </div>
+          </div>
+  
+          <!-- Email -->
+          <div class="form-row">
+            <label for="email">E-mail address<span class="required">*</span></label>
+            <div class="field-wrap">
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                [class.invalid]="isInvalid('email')"
+              />
+              <small class="error" *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched">
+                Email is required.
+              </small>
+              <small class="error" *ngIf="form.get('email')?.hasError('email') && form.get('email')?.touched">
+                Enter a valid email address.
+              </small>
+            </div>
+          </div>
+  
+          <!-- Phone -->
+          <div class="form-row">
+            <label for="phone">Phone number</label>
+            <div class="field-wrap">
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+              />
+            </div>
+          </div>
+  
+          <!-- Postal code -->
+          <div class="form-row">
+            <label for="postalCode">Postal or ZIP code</label>
+            <div class="field-wrap">
+              <input
+                id="postalCode"
+                type="text"
+                formControlName="postalCode"
+              />
+            </div>
+          </div>
+  
+          <!-- Separator line -->
+          <div class="form-separator"></div>
+  
+          <!-- Subject -->
+          <div class="form-row">
+            <label for="subject">Subject<span class="required">*</span></label>
+            <div class="field-wrap">
+              <input
+                id="subject"
+                type="text"
+                formControlName="subject"
+                [class.invalid]="isInvalid('subject')"
+              />
+              <small class="error" *ngIf="isInvalid('subject')">
+                Subject is required.
+              </small>
+            </div>
+          </div>
+  
+          <!-- Message -->
+          <div class="form-row">
+            <label for="message">Message<span class="required">*</span></label>
+            <div class="field-wrap">
+              <textarea
+                id="message"
+                rows="6"
+                formControlName="message"
+                [class.invalid]="isInvalid('message')"
+              ></textarea>
+              <small class="error" *ngIf="form.get('message')?.hasError('required') && form.get('message')?.touched">
+                Please enter a message.
+              </small>
+              <small class="error" *ngIf="form.get('message')?.hasError('minlength') && form.get('message')?.touched">
+                Message should be at least 10 characters.
+              </small>
+            </div>
+          </div>
+  
+          <!-- Bottom row: consent + button -->
+          <div class="form-footer">
+            <label class="consent">
+              <input type="checkbox" formControlName="consent" />
+              <span>
+                All information will be kept strictly confidential. By clicking this box,
+                you confirm you agree with the MentorMindAI Privacy Policy.
+              </span>
+            </label>
+            <div class="footer-actions">
+              <p *ngIf="error" class="error global-error">{{ error }}</p>
+              <p *ngIf="success" class="success">Thank you, your message has been sent.</p>
+              <button class="btn-send" type="submit" [disabled]="loading">
+                {{ loading ? 'Sending…' : 'Send' }}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  

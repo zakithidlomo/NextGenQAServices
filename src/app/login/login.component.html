@@ -1,0 +1,50 @@
+<section class="auth-hero">
+  <div class="container">
+    <div class="auth-card">
+      <h1>Sign in</h1>
+      <p class="muted">Access your student or parent dashboard.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+        <!-- Email -->
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            inputmode="email"
+            [class.invalid]="isInvalid('email')"
+          >
+          <small class="error" *ngIf="showError('email')">Enter a valid email address.</small>
+        </label>
+
+        <!-- Password -->
+        <label class="field">
+          <span>Password</span>
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            [class.invalid]="isInvalid('password')"
+          >
+          <small class="error" *ngIf="form.get('password')?.hasError('required') && form.get('password')?.touched">
+            Password is required.
+          </small>
+          <small class="error" *ngIf="form.get('password')?.hasError('minlength') && form.get('password')?.touched">
+            Password must be at least 6 characters long.
+          </small>
+        </label>
+
+        <!-- Error Message -->
+        <p *ngIf="error" class="error center">{{ error }}</p>
+
+        <!-- Submit -->
+        <button class="btn-cta" type="submit" [disabled]="loading">
+          {{ loading ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

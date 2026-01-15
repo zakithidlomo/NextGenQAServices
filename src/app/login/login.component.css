@@ -1,0 +1,139 @@
+.auth {
+  background: #f9fafb;
+  padding: 2.5rem 0 3rem;
+}
+
+.auth-panel {
+  max-width: 420px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.6rem 1.8rem;
+  box-shadow: 0 10px 25px rgba(15,23,42,0.10);
+}
+
+.auth-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+
+.auth-form input {
+  margin-top: 0.2rem;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin-top: 0.4rem;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+
+.auth-hero {
+  background: #f9fafb;
+  padding: 3rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  max-width: 420px;
+  width: 100%;
+}
+
+.auth-card h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: #111827;
+}
+
+.auth-card p.muted {
+  color: #6b7280;
+  margin-bottom: 1.2rem;
+}
+
+.auth-form label.field {
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+.auth-form span {
+  display: block;
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0.3rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+input:focus {
+  border-color: #2563eb;
+}
+
+input.invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+small.error {
+  color: #b91c1c;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+  display: block;
+}
+
+button.btn-cta {
+  width: 100%;
+  margin-top: 1rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button.btn-cta:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error.center {
+  text-align: center;
+  color: #b91c1c;
+  margin-top: 0.8rem;
+}

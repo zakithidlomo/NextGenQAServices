@@ -1,0 +1,166 @@
+<!-- HEADER -->
+<section class="dash-header">
+  <div class="container">
+    <h1>Student dashboard</h1>
+    <p class="muted">View your latest assessment snapshot and recommendations.</p>
+  </div>
+</section>
+
+<!-- LATEST ASSESSMENT + ANSWERS -->
+<section class="container dash-body">
+  <div class="card">
+    <h2>Latest assessment</h2>
+
+    <p *ngIf="loading">Loading...</p>
+
+    <ng-container *ngIf="!loading">
+      <ng-container *ngIf="result; else noRes">
+        <p>
+          Overall score:
+          <strong>{{ result.overallScore }}</strong>
+        </p>
+
+        <p class="muted small">
+          Completed:
+          {{ result.completedAt | date: 'mediumDate' }}
+        </p>
+
+        <!-- ANSWERS SUMMARY -->
+        <div *ngIf="result.answers as a" class="answers-block">
+          <h3 class="answers-title">Your profile</h3>
+
+          <ul class="answers-grid">
+            <li>
+              <span>Interest in problem solving</span>
+              <strong>{{ a.interestScore }}/10</strong>
+            </li>
+            <li>
+              <span>Comfort with maths / logic</span>
+              <strong>{{ a.logicScore }}/10</strong>
+            </li>
+            <li>
+              <span>Enjoyment of working with people</span>
+              <strong>{{ a.peopleScore }}/10</strong>
+            </li>
+            <li>
+              <span>Technical affinity</span>
+              <strong>{{ a.technicalAffinity }}/10</strong>
+            </li>
+            <li>
+              <span>Communication & presenting</span>
+              <strong>{{ a.communicationComfort }}/10</strong>
+            </li>
+          </ul>
+
+          <!-- SUBJECT RESULTS -->
+          <h3 class="answers-title subjects-title">Subject results</h3>
+
+          <ul class="subjects-list" *ngIf="a.subjects?.length; else noSubjects">
+            <li *ngFor="let s of a.subjects">
+              <span class="subject-name">{{ s.name }}</span>
+              <span class="subject-mark">{{ s.mark }}%</span>
+            </li>
+          </ul>
+
+          <ng-template #noSubjects>
+            <p class="muted small">
+              No subject results captured for this assessment.
+            </p>
+          </ng-template>
+        </div>
+      </ng-container>
+
+      <ng-template #noRes>
+        <p>You have not completed an assessment yet.</p>
+      </ng-template>
+    </ng-container>
+  </div>
+</section>
+
+<!-- ===================== RECOMMENDED PROGRAMMES (CARD LAYOUT) ===================== -->
+<section class="container programmes-wrap" *ngIf="result">
+  <h2 class="programmes-title">Recommended Programmes</h2>
+
+  <div class="programme-cards" *ngIf="result.recommendations?.length; else noRecs">
+    <div
+      class="programme-card"
+      *ngFor="let r of result.recommendations; trackBy: trackByProgramme"
+    >
+      <!-- TAGS ROW -->
+      <div class="tags">
+        <span class="tag level">{{ r.level || 'Recommended' }}</span>
+        <span class="tag category">{{ r.category || 'Career Path' }}</span>
+      </div>
+
+      <!-- TITLE -->
+      <h3 class="programme-title">{{ r.careerName }}</h3>
+
+      <!-- SHORT DESCRIPTION -->
+      <p class="desc">
+        {{ r.description }}
+      </p>
+
+      <!-- BULLET DETAILS -->
+      <ul class="details">
+        <li>
+          <span>🏛 Institution:</span>
+          {{ r.university }}
+        </li>
+        <li>
+          <span>🎓 Mode:</span>
+          {{ r.studyMode }}
+        </li>
+        <li>
+          <span>📊 Status:</span>
+          {{ r.qualificationStatus }}
+        </li>
+      </ul>
+
+      <!-- REASON TEXT -->
+     <!--<p class="muted small reason" *ngIf="r.qualificationReason">
+        {{ r.qualificationReason }}
+      </p>-->
+
+      <!-- URL (INLINE LINK) -->
+      <!--<p class="muted small" *ngIf="r.institutionUrl">
+        <a
+          [href]="r.institutionUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-link"
+        >
+          {{ r.institutionUrl }}
+        </a>
+      </p>-->
+
+      <!-- CTA BUTTONS -->
+      <div class="actions">
+        <a
+          class="btn-enroll"
+          *ngIf="r.applyUrl"
+          [href]="r.applyUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Apply Now
+        </a>
+
+        <a
+          class="btn-details"
+          *ngIf="r.institutionUrl"
+          [href]="r.institutionUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Course Details
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noRecs>
+    <p class="muted small">
+      Take the assessment to see recommended programmes.
+    </p>
+  </ng-template>
+</section>
